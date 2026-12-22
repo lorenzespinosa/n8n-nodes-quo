@@ -14,7 +14,7 @@ If the package is not on npm yet, or you want to try a change, install it from s
 
 ```bash
 git clone https://github.com/lorenzespinosa/n8n-nodes-quo.git && cd n8n-nodes-quo
-npm ci && npm run build && npm pack --ignore-scripts
+npm ci --ignore-scripts && npm run build && npm pack --ignore-scripts
 mkdir -p ~/.n8n/nodes && npm install --prefix ~/.n8n/nodes --legacy-peer-deps "$PWD"/n8n-nodes-quo-*.tgz
 ```
 
@@ -68,7 +68,7 @@ Good to know:
 ## Development
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 npm run lint
 npm test
 npm run dev   # n8n with this node, on http://localhost:5678
