@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-quo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Quo (formerly OpenPhone): send texts, read calls, manage contacts and start workflows from verified webhooks",
   "license": "MIT",
   "homepage": "https://github.com/lorenzespinosa/n8n-nodes-quo#readme",

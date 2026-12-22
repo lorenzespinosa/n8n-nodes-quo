@@ -1,12 +1,7 @@
-# Publishes to npm when a version tag such as 0.1.0 is pushed.
+# Publishes to npm when a version tag such as 0.1.1 is pushed.
 #
-# n8n requires community nodes to be published from GitHub Actions with npm
-# provenance.
-#
-# First release: npm cannot trust this workflow until the package exists, so
-# set an NPM_TOKEN repository secret (granular token, read and write, with
-# "bypass 2FA"). Afterwards add this repository and "publish.yml" as a trusted
-# publisher in the package's npm settings, then delete the secret and the token.
+# No token is stored: npm trusts this repository and this file name through the
+# "Trusted publisher" setting of the package on npmjs.com.
 name: Publish
 
 on:
@@ -27,9 +22,4 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Release
-        run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm run release

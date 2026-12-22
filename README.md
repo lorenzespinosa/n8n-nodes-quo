@@ -4,7 +4,7 @@ Use [Quo](https://www.quo.com) (formerly OpenPhone) in [n8n](https://n8n.io): st
 
 It uses Quo's current `2026-03-30` API. This is an independent community project, not made or supported by Quo.
 
-> **Status: early version.** It was tested in n8n 2.49.9 and 2.37.10 against a local stand-in that checks every request against Quo's published API specification. It has not been run against a live Quo account yet. If something behaves differently for you, please [open an issue](https://github.com/lorenzespinosa/n8n-nodes-quo/issues).
+> **Status: early version.** It was tested in n8n 2.50.18, 2.49.9 and 2.37.10 against a local stand-in that checks every request against Quo's published API specification. It has not been run against a live Quo account yet. If something behaves differently for you, please [open an issue](https://github.com/lorenzespinosa/n8n-nodes-quo/issues).
 
 ## Install
 
