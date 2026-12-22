@@ -8,9 +8,17 @@ It uses Quo's current `2026-03-30` API. This is an independent community project
 
 ## Install
 
-In n8n, open **Settings → Community nodes → Install** and enter `n8n-nodes-quo`.
+In self-hosted n8n, open **Settings → Community nodes → Install a community node** and enter `n8n-nodes-quo`.
 
-If the package is not on npm yet, or you want to try a change, install it from source on a self-hosted n8n:
+**No install button?** If the page only mentions verified community nodes, unverified packages are turned off. This package is not verified by n8n yet, so set this in n8n's environment and restart:
+
+```
+N8N_UNVERIFIED_PACKAGES_ENABLED=true
+```
+
+You can set it back to `false` after installing. The node stays. n8n Cloud only offers verified packages, so the node is not available there yet.
+
+To try a change before it is released, install from source:
 
 ```bash
 git clone https://github.com/lorenzespinosa/n8n-nodes-quo.git && cd n8n-nodes-quo
@@ -73,6 +81,8 @@ npm run lint
 npm test
 npm run dev   # n8n with this node, on http://localhost:5678
 ```
+
+`npm run dev` runs n8n in a container, so Docker or Podman must be running.
 
 ## License
 
