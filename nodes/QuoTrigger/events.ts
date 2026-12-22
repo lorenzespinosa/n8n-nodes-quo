@@ -1,0 +1,28 @@
+import type { INodePropertyOptions } from 'n8n-workflow';
+
+export const quoEvents: INodePropertyOptions[] = [
+	{ name: 'Call Answered', value: 'call.answered' },
+	{ name: 'Call Completed', value: 'call.completed' },
+	{ name: 'Call Forwarded', value: 'call.forwarded' },
+	{ name: 'Call Menu Option Selected', value: 'call.menu.selected' },
+	{ name: 'Call Missed', value: 'call.missed' },
+	{ name: 'Call Recording Completed', value: 'call.recording.completed' },
+	{ name: 'Call Ringing', value: 'call.ringing' },
+	{ name: 'Call Summary Completed', value: 'call.summary.completed' },
+	{ name: 'Call Transcript Completed', value: 'call.transcript.completed' },
+	{ name: 'Call Voicemail Completed', value: 'call.voicemail.completed' },
+	{ name: 'Contact Created', value: 'contact.created' },
+	{ name: 'Contact Deleted', value: 'contact.deleted' },
+	{ name: 'Contact Updated', value: 'contact.updated' },
+	{ name: 'Message Delivered', value: 'message.delivered' },
+	{ name: 'Message Failed', value: 'message.failed' },
+	{ name: 'Message Received', value: 'message.received' },
+	{ name: 'Message Undelivered', value: 'message.undelivered' },
+	{ name: 'Task Assigned', value: 'task.assigned' },
+	{ name: 'Task Completed', value: 'task.completed' },
+	{ name: 'Task Created', value: 'task.created' },
+	{ name: 'Task Deleted', value: 'task.deleted' },
+	{ name: 'Task Overdue', value: 'task.overdue' },
+	{ name: 'Task Reopened', value: 'task.reopened' },
+	{ name: 'Task Updated', value: 'task.updated' },
+];

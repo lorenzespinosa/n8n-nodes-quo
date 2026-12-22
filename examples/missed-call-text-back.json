@@ -1,0 +1,82 @@
+{
+  "name": "Text back a missed call",
+  "nodes": [
+    {
+      "id": "missed-call",
+      "name": "Missed Call",
+      "type": "n8n-nodes-quo.quoTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "events": [
+          "call.missed"
+        ],
+        "options": {}
+      },
+      "webhookId": "quo-missed-call-example"
+    },
+    {
+      "id": "skip-repeats",
+      "name": "Skip Repeats",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.deliveryId }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "text-the-caller",
+      "name": "Text the Caller",
+      "type": "n8n-nodes-quo.quo",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "from": "={{ $json.data.context.phoneNumberId }}",
+        "to": "={{ $json.data.context.participants.external[0] }}",
+        "content": "Sorry we missed your call. How can we help? Reply STOP to opt out.",
+        "additionalFields": {}
+      }
+    }
+  ],
+  "connections": {
+    "Missed Call": {
+      "main": [
+        [
+          {
+            "node": "Skip Repeats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Repeats": {
+      "main": [
+        [
+          {
+            "node": "Text the Caller",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

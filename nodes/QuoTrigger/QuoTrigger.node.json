@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-quo.quoTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/lorenzespinosa/n8n-nodes-quo#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/lorenzespinosa/n8n-nodes-quo#readme"
+			}
+		]
+	},
+	"alias": ["OpenPhone", "SMS", "Text", "Phone", "Call"]
+}
