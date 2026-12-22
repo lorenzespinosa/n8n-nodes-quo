@@ -1,9 +1,12 @@
 # Publishes to npm when a version tag such as 0.1.0 is pushed.
 #
 # n8n requires community nodes to be published from GitHub Actions with npm
-# provenance. Once the package exists on npm, add this repository and
-# "publish.yml" as a trusted publisher in the package's npm settings, and no
-# token is needed. Until then, set an NPM_TOKEN repository secret.
+# provenance.
+#
+# First release: npm cannot trust this workflow until the package exists, so
+# set an NPM_TOKEN repository secret (granular token, read and write, with
+# "bypass 2FA"). Afterwards add this repository and "publish.yml" as a trusted
+# publisher in the package's npm settings, then delete the secret and the token.
 name: Publish
 
 on:
